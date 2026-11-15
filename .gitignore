@@ -11,19 +11,19 @@ venv/
 .ipynb_checkpoints/
 
 # ML models
-models/
+/models/
 *.pt
 *.pth
 *.bin
 *.safetensors
 
 # Generated explanations/results
-explanations/
-results/
+/explanations/
+/results/
 
 # Environment/secrets
 .env
 
 # OS
 .DS_Store
-data/
+/data/
