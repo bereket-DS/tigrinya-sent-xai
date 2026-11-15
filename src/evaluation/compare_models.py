@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src/training"))
 from evaluation import calculate_metrics  # noqa: E402
 
-SEARCH_DIRS = [ROOT / "results/baseline", ROOT / "results/transformer"]
+SEARCH_DIRS = [ROOT / "results/baseline", ROOT / "results/transformer", ROOT / "results/ensemble"]
 GOLD_DIR = ROOT / "data/processed/gold"
 OUT = ROOT / "results/model_comparison.csv"
 

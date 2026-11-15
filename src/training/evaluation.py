@@ -104,6 +104,11 @@ def save_evaluation(
         encoding="utf-8-sig",
     )
 
+    if split == "test":
+        # The test file contains gold_test; keep its numbers out of logs while selecting models.
+        print(f"\nSaved {split} predictions (metrics not printed; see compare_models.py --show-test).")
+        return
+
     print(f"\n{split.upper()} metrics:")
     for key, value in metrics.items():
         print(f"  {key}: {value:.4f}")
