@@ -1,6 +1,27 @@
-pandas 
-numpy 
-scikit-learn 
-matplotlib 
-seaborn 
-jupyter
+# Versions used for the reported experiments (Python venv: .venv).
+# torch was installed as the CUDA build (2.14.1+cu130); see https://pytorch.org for the right wheel.
+
+# Data & classic ML
+pandas==3.0.6
+numpy==2.5.3
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# Transformers
+torch==2.14.1
+transformers==5.20.2
+tqdm==4.70.1
+
+# Explainability
+shap==0.54.1
+lime==0.2.0.1
+captum==0.9.0
+
+# Plots & notebooks
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+
+# YouTube scraping
+google-api-python-client==2.201.0
+python-dotenv==1.2.4
