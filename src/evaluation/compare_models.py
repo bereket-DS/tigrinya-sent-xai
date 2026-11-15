@@ -9,7 +9,8 @@ Columns per run:
 Gold scores are computed from each run's saved *_test_predictions.csv using the fixed
 split in data/processed/gold/ (src/data/make_gold_dev_split.py).
 
-    python src/evaluation/compare_models.py
+    python src/evaluation/compare_models.py              # selection view (no gold_test)
+    python src/evaluation/compare_models.py --show-test  # final report only
 """
 
 import json
@@ -27,7 +28,7 @@ GOLD_DIR = ROOT / "data/processed/gold"
 OUT = ROOT / "results/model_comparison.csv"
 
 KEYS = ["macro_f1", "accuracy", "negative_recall", "positive_recall"]
-SUMMARY_KEYS = ("best_epoch", "select_metric", "learning_rate", "max_length", "label_smoothing", "seed")
+SUMMARY_KEYS = ("best_epoch", "best_global_step", "select_metric", "learning_rate", "max_length", "label_smoothing", "seed")
 
 
 def load_gold_rows():
@@ -55,6 +56,7 @@ def gold_scores(pred_path: Path, gold_parts: dict) -> dict:
 
 
 def main():
+    show_test = "--show-test" in sys.argv
     gold_parts = load_gold_rows()
     rows = []
     for base in SEARCH_DIRS:
@@ -78,8 +80,13 @@ def main():
     df = pd.DataFrame(rows)
     df.to_csv(OUT, index=False)
 
-    cols = [c for c in ["run", "best_epoch", "val_macro_f1", "gold_dev_macro_f1", "gold_test_macro_f1",
-                        "gold_dev_negative_recall", "gold_dev_positive_recall"] if c in df]
+    # gold_test is hidden from the printout by default so it can't steer model choices.
+    # It is always written to the CSV; pass --show-test only for the final report.
+    wanted = ["run", "best_epoch", "val_macro_f1", "gold_dev_macro_f1",
+              "gold_dev_negative_recall", "gold_dev_positive_recall"]
+    if show_test:
+        wanted.insert(4, "gold_test_macro_f1")
+    cols = [c for c in wanted if c in df]
     shown = df[cols].sort_values("gold_dev_macro_f1", ascending=False) if "gold_dev_macro_f1" in df else df[cols]
     print(shown.to_string(index=False))
     print("\nSelect by gold_dev_macro_f1; report gold_test only for the selected model.")
