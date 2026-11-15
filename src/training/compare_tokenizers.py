@@ -6,6 +6,7 @@ DATA_PATH = "data/processed/transformer/train.csv"
 
 MODELS = [
     "bert-base-multilingual-cased",
+    "xlm-roberta-base",
     "fgaim/tiroberta-base",
 ]
 
@@ -37,7 +38,9 @@ for model_name in MODELS:
             truncation=False,
         )["input_ids"]
 
-        special_ids = set(tokenizer.all_special_ids)
+        # [UNK] is itself a "special" token, so keep it when stripping
+        # special tokens; otherwise the unknown-token rate is always 0.
+        special_ids = set(tokenizer.all_special_ids) - {tokenizer.unk_token_id}
         content_ids = [i for i in ids if i not in special_ids]
 
         lengths.append(len(ids))
