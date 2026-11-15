@@ -27,3 +27,5 @@ venv/
 # OS
 .DS_Store
 /data/
+# Local assistant notes (machine-specific paths)
+CLAUDE.md
