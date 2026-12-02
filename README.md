@@ -126,6 +126,6 @@ notebooks/           dataset exploration
 
 ## Author
 
-**Bereket Weldemichael** — Tigrinya NLP / Machine Learning coursework project.
+**Bereket Weldemichael** — Tigrinya NLP / Explainable AI coursework project.
 
 The dataset is used for research and educational purposes under the terms of its original release.
